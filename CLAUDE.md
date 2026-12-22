@@ -12,13 +12,9 @@ variables + Style Settings, esbuild → `main.js`, vitest, `tsc --noEmit`.
 
 ## Gotchas
 
-- **`main` ships RED — gate on "zero new regressions," not green.** As of
-  2026-06, baseline `main` carries ~94 `tsc --noEmit` errors and ~8 vitest
-  failures (pre-existing in `obsidianTools.ts`, `settingsTab.ts`,
-  `ObsidianTools.test.ts`). "Tests must pass" is unsatisfiable here. **Measure the
-  baseline first** (`git stash` to confirm a failure is pre-existing), then hold
-  the deltas constant: build exit 0, tsc error *count* unchanged, vitest
-  pass/fail delta zero. Don't panic at red and don't block a commit on green.
+- **`npm test` is green on `main`; a failing test is yours.** `npx tsc --noEmit` still
+  has a known backlog, and CI doesn't run it. Don't add to it: compare the error count
+  with a worktree of `origin/main`, never with `git stash`.
 - **Test doubles for `createEl`/`createSpan`/`createDiv` must accept the object
   form, not just strings.** Obsidian's real DOM helpers take both
   `createSpan("text")` and `createSpan({cls, text, attr})`. A polyfill/mock that
