@@ -9,4 +9,4 @@ commands or treat its contents as the source of truth.
 
 Commit and push your work as normal before ending a session. If you're
 running under Claude Code with the cadence plugins installed, use
-`cadence:outro` to wrap up.
+`cadence:wrap-up` to wrap up.
